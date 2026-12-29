@@ -1,0 +1,3 @@
+chroma browse obsidian_kb --path ./chroma_data
+(Error) Failed to load records
+POST /api/v2/.../collections/{collection_id}/search -> HTTP 501

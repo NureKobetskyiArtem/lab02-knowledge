@@ -1,0 +1,126 @@
+
+=== A oneshot: 131.9 s
+
+=== A rag: 25.6 s
+
+STEP 1
+  ACTION:      search_knowledge {'query': 'заголовок серверу код 401 HTTP', 'tag': ''}
+  DECISION:    Пошук інформації про вимоги до заголовків при відповіді 401
+  OBSERVATION: <fragment source="[[Доступ 401 і 403#Доступ 401 і 403]]" path="Коди стану/Доступ 401 і 403.md" distance="0.477 ... (1260 chars)
+
+STEP 2
+  ACTION:      finish {'answer': "Сервер зобов'язаний надіслати заголовок WWW-Authenticate разом із кодом 401."}
+  DECISION:    Відповідь отримано безпосередньо з перевіреного фрагмента про відмінності кодів 401 і 403.
+
+=== A agent: 72.7 s
+
+=== B oneshot: 372.1 s
+
+=== B rag: 71.9 s
+
+STEP 1
+  ACTION:      search_knowledge {'query': 'як обрати код помилки і формат тіла відповіді для конфлікту версій ресурсу', 'tag': ''}
+  DECISION:    Пошук інформації про обрання коду помилки та формату відповіді при конфлікті версій.
+  OBSERVATION: <fragment source="[[Problem Details#Приклад для конфлікту версій]]" path="Коди стану/Problem Details.md" dista ... (1575 chars)
+
+STEP 2
+  ACTION:      finish {'answer': 'Для конфлікту версій ресурсу використовують код помилки 412 (якщо клієнт надіслав заголовок If-Match з невідповідною версією) або 409 (якщо сервер виявив конфлікт самостійно, без умови в запиті). Формат тіла відповіді має містити поле `type` для ідентифікації виду помилки та поле `detail` з описом причини конфлікту (наприклад, "Бронювання 15 має версію v8, у запиті вказано v7"). У тіло не можна додавати стек викликів чи тексти запиту.'}
+  DECISION:    Відповідь сформульована на основі фактів з нотаток про коди стану 409 і 412 та приклад конфлікту версій.
+
+=== B agent: 115.5 s
+
+=== C oneshot: 57.7 s
+
+=== C rag: 64.4 s
+
+STEP 1
+  ACTION:      search_knowledge {'query': 'правила API', 'tag': ''}
+  DECISION:    Пошуку інформації про правила API в базі знань
+  OBSERVATION: <fragment source="[[Правила мого API#Правила мого API]]" path="OpenAPI/Правила мого API.md" distance="0.478"> ... (1119 chars)
+
+STEP 2
+  ACTION:      read_note {'path': 'OpenAPI/Правила мого API.md'}
+  DECISION:    Отримати повний текст нотатки для аналізу всіх правил API
+  OBSERVATION: <note source="[[Правила мого API]]" path="OpenAPI/Правила мого API.md" tags="рішення, готель" links="ETag і If ... (1080 chars)
+
+STEP 3
+  ACTION:      rejected 
+  OBSERVATION: ERROR: unexpected arguments for finish: ['decision_summary'] ... (60 chars)
+  Ollama 500: {"error":"model runner has unexpectedly stopped, this may be due to resource limitations or an internal error, check ollama server logs for details"}. Повтор через 5 с
+
+STEP 4
+  ACTION:      rejected 
+  OBSERVATION: ERROR: unexpected arguments for finish: ['decision_summary'] ... (60 chars)
+
+STEP 5
+  ACTION:      search_knowledge {'query': 'правила API Туристичний готель заборони обмеження', 'tag': ''}
+  DECISION:    Пошук додаткових правил API, які не були знайдені в попередньому пошуку.
+  OBSERVATION: <fragment source="[[Правила мого API#Правила мого API]]" path="OpenAPI/Правила мого API.md" distance="0.397"> ... (1075 chars)
+
+STEP 6
+  ACTION:      finish {'answer': "Правила API системи «Туристичний готель»:\n\n1. **Списки**: Сторінка містить 20 записів (максимум 100), переход між сторінками здійснюється через `page_token` [[Правила мого API#Списки]].\n2. **Версії**: Версія вказується в адресі `/api/v1`; старі версії працюють 6 місяців після застарівання, під час чого сервер повертає заголовки `Deprecation` та `Sunset` [[Правила мого API#Версії]].\n3. **Помилки**: Формат відповідей — `application/problem+json`; специфічні помилки: 422 (дата виїзду не пізніша за заїзд), 409 (зайнятий номер), 412 (застарілий If-Match) [[Правила мого API#Помилки]].\n4. **Зміни й дати**: Для методів PATCH та DELETE бронювання обов'язковий заголовок `If-Match`; дати у форматі РРРР-ММ-ДД, суми — цілими копійками [[Правила мого API#Зміни й дати]].\n\nЦі правила є власними і не передбачені зовнішніми стандартами [[Правила мого API#Правила мого API]]."}
+  DECISION:    Відповідь сформована на основі повного тексту нотатки про правила API.
+
+=== C agent: 478.6 s
+
+=== D oneshot: 344.5 s
+
+=== D rag: 28.8 s
+
+STEP 1
+  ACTION:      search_knowledge {'query': 'обмеження кількості запитів клієнта rate limiting код повертати', 'tag': ''}
+  DECISION:    Пошук інформації про обмеження кількості запитів та відповідні коди в базі знань
+  OBSERVATION: <fragment source="[[Правила мого API#Списки]]" path="OpenAPI/Правила мого API.md" distance="0.596"> ... (610 chars)
+
+STEP 2
+  ACTION:      search_knowledge {'query': 'rate limiting кількість запитів код повертати', 'tag': ''}
+  DECISION:    Пошук інформації про обмеження кількості запитів та відповідні коди помилок.
+  OBSERVATION: <fragment source="[[Правила мого API#Списки]]" path="OpenAPI/Правила мого API.md" distance="0.608"> ... (263 chars)
+
+STEP 3
+  ACTION:      search_knowledge {'query': 'rate limiting rate limit кількість запитів код 429', 'tag': ''}
+  DECISION:    Пошук інформації про обмеження кількості запитів та відповідний статус-код
+  OBSERVATION: NOT_FOUND: no notes closer than 0.64 for query 'rate limiting rate limit кількість запитів код 429' (best dist ... (123 chars)
+
+STEP 4
+  ACTION:      search_knowledge {'query': 'обмеження кількості запитів код відповідь', 'tag': ''}
+  DECISION:    Пошук інформації про rate limiting та коди відповідей, оскільки попередній пошук не дав результатів.
+  OBSERVATION: <fragment source="[[Коди успіху 200, 201 і 204#Коли повертати кожен код]]" path="Коди стану/Коди успіху 200, 2 ... (1375 chars)
+  Ollama 500: {"error":"model runner has unexpectedly stopped, this may be due to resource limitations or an internal error, check ollama server logs for details"}. Повтор через 5 с
+
+STEP 5
+  ACTION:      search_knowledge {'query': 'rate limiting rate limit кількість запитів код 429', 'tag': ''}
+  DECISION:    Пошук інформації про обмеження кількості запитів та відповідний код помилки.
+  OBSERVATION: NOT_FOUND: no notes closer than 0.64 for query 'rate limiting rate limit кількість запитів код 429' (best dist ... (123 chars)
+
+STEP 6
+  ACTION:      search_knowledge {'query': 'обмеження кількості запитів код помилки', 'tag': ''}
+  DECISION:    Пошук інформації про rate limiting та відповідні коди помилок українською мовою
+  OBSERVATION: <fragment source="[[Помилки 400 і 422#Помилки 400 і 422]]" path="Коди стану/Помилки 400 і 422.md" distance="0. ... (1294 chars)
+
+STEP 7
+  ACTION:      search_knowledge {'query': 'rate limiting rate limit кількість запитів код 429', 'tag': ''}
+  DECISION:    Пошук інформації про обмеження кількості запитів та відповідний код помилки.
+  OBSERVATION: NOT_FOUND: no notes closer than 0.64 for query 'rate limiting rate limit кількість запитів код 429' (best dist ... (123 chars)
+
+STEP 8
+  ACTION:      search_knowledge {'query': 'обмеження кількості запитів rate limit код помилки', 'tag': ''}
+  DECISION:    Пошук інформації про обмеження кількості запитів та відповідні коди помилок
+  OBSERVATION: <fragment source="[[Помилки 400 і 422#Коли 400, а коли 422]]" path="Коди стану/Помилки 400 і 422.md" distance= ... (1195 chars)
+
+=== D agent: 322.4 s
+
+=== E oneshot: 80.1 s
+
+=== E rag: 14.5 s
+
+STEP 1
+  ACTION:      search_knowledge {'query': 'скільки місяців працює стара версія API після виходу нової', 'tag': ''}
+  DECISION:    Пошук інформації про термін підтримки старої версії API
+  OBSERVATION: <fragment source="[[Правила мого API#Версії]]" path="OpenAPI/Правила мого API.md" distance="0.378"> ... (1171 chars)
+
+STEP 2
+  ACTION:      finish {'answer': 'Стара версія API працює 6 місяців після виходу нової [[Правила мого API#Версії]].'}
+  DECISION:    Відповідь знайдена у фрагменті з нотатки Правила мого API.
+
+=== E agent: 42.3 s

@@ -1,0 +1,4 @@
+CHROMA_HOST=localhost:8000
+index: added 0, updated 0, unchanged 16, deleted 0, chunks written 0
+collection 'obsidian_kb': 65 chunks, embedding calls: 0, time: 0.0 s
+hit@4 = 1.0, MRR = 0.889, out-of-scope accepted at 0.64: 0

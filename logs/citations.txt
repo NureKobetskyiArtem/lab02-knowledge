@@ -1,0 +1,28 @@
+A trace_20261228_195354.json
+{
+  "cited": 1,
+  "valid": 1,
+  "invalid": [],
+  "grounded": true
+}
+B trace_20261228_195548.json
+{
+  "cited": 1,
+  "valid": 1,
+  "invalid": [],
+  "grounded": true
+}
+C trace_20261228_195828.json
+{
+  "cited": 5,
+  "valid": 5,
+  "invalid": [],
+  "grounded": true
+}
+E trace_20261228_200508.json
+{
+  "cited": 1,
+  "valid": 1,
+  "invalid": [],
+  "grounded": true
+}

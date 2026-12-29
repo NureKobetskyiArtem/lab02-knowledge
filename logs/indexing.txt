@@ -1,0 +1,15 @@
+# 1. Первинна індексація
+index: added 16, updated 0, unchanged 0, deleted 0, chunks written 65
+collection 'obsidian_kb': 65 chunks, embedding calls: 16, time: 16.7 s
+
+# 2. Повторно без змін
+index: added 0, updated 0, unchanged 16, deleted 0, chunks written 0
+collection 'obsidian_kb': 65 chunks, embedding calls: 0, time: 0.0 s
+
+# 3. Після редагування «Опис API в OpenAPI»
+index: added 0, updated 1, unchanged 15, deleted 0, chunks written 5
+collection 'obsidian_kb': 66 chunks, embedding calls: 1, time: 1.2 s
+
+# 4. Після видалення «Доступ 401 і 403»
+index: added 0, updated 0, unchanged 15, deleted 1, chunks written 0
+collection 'obsidian_kb': 62 chunks, embedding calls: 0, time: 0.0 s

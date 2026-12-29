@@ -1,0 +1,21 @@
+collection 'obsidian_kb', metadata {'embedder': 'embeddinggemma:768'}, records 65
+
+Ресурси й методи HTTP/PUT і PATCH.md::0
+  heading: PUT і PATCH
+  tags: методи, оновлення
+  hash: 875c1762ae04  text: 'PUT і PATCH оновлюють наявний ресурс, але передають різний обсяг даних.'
+
+Ресурси й методи HTTP/PUT і PATCH.md::1
+  heading: PUT і PATCH > Чим PUT відрізняється від PATCH
+  tags: методи, оновлення
+  hash: 875c1762ae04  text: 'PUT надсилає повну нову версію ресурсу, і сервер замінює нею стару. PATCH надсилає лише оп'
+
+Ресурси й методи HTTP/PUT і PATCH.md::2
+  heading: PUT і PATCH > Чи можна повторити PATCH
+  tags: методи, оновлення
+  hash: 875c1762ae04  text: 'PATCH не є ні безпечним, ні ідемпотентним за визначенням. Запит «збільшити ціну на 10» піс'
+
+Ресурси й методи HTTP/PUT і PATCH.md::3
+  heading: PUT і PATCH > Приклад із готелю
+  tags: методи, оновлення
+  hash: 875c1762ae04  text: 'Щоб перенести дату виїзду, досить `PATCH /reservations/15` з одним полем `checkOutDate`. Я'

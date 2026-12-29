@@ -1,0 +1,24 @@
+index: added 17, updated 0, unchanged 0, deleted 0, chunks written 68
+
+RAG: Клієнт чекає стільки секунд, скільки вказано в заголовку Retry-After, і повторює запит. [[Код 429#Що робити після 429]]
+
+STEP 1
+  ACTION:      search_knowledge {'query': 'що робити клієнту після коду 429', 'tag': ''}
+  DECISION:    Пошук інформації про дії клієнта при отриманні помилки 429
+  OBSERVATION: <fragment source="[[Код 429#Що робити після 429]]" path="Коди стану/Код 429.md" distance="0.336"> ... (1195 chars)
+
+STEP 2
+  ACTION:      rejected 
+  OBSERVATION: ERROR: this query was already used; if no observation answers the goal, finish and say in Ukrainian: «У базі з ... (145 chars)
+
+STEP 3
+  ACTION:      rejected 
+  OBSERVATION: ERROR: answer has no citations; add after each statement one of: [[Код 429#Код 429]], [[Код 429#Що робити післ ... (204 chars)
+
+STEP 4
+  ACTION:      finish {'answer': 'Клієнт має чекати стільки секунд, скільки вказано в заголовку Retry-After, і повторити запит [[Код 429#Що робити після 429]].'}
+
+AGENT: Клієнт має чекати стільки секунд, скільки вказано в заголовку Retry-After, і повторити запит [[Код 429#Що робити після 429]].
+
+index: added 0, updated 0, unchanged 16, deleted 1, chunks written 0
+after cleanup: <fragment source="[[Конфлікти 409 і 412#Що робити клієнту]]" path="Коди стану/Конфлікти 409 і 412.md" distance="0.443">
